@@ -1,0 +1,17 @@
+vectors: 1000, dim: 32, queries: 10, k: 10, M: 16, ef_construction: 100, seed: 0
+HNSW build time: 0.75 s, layers: 4
+
+| Method | Mean recall@10 | Mean query time (ms) | Distance computations / query |
+|---|---|---|---|
+| exact | 1.000 | 0.018 | 1000 |
+| HNSW ef=10 | 0.840 | 0.245 | 262 |
+| HNSW ef=50 | 1.000 | 0.636 | 641 |
+
+Trace of one HNSW query (ef=50):
+  entry point: 402 (top layer 3)
+  layer 3: entered at 402, left at 402
+  layer 2: entered at 402, left at 993
+  layer 1: entered at 993, left at 656
+  layer 0 candidates visited: 50
+  final identifiers: [424, 261, 729, 672, 656, 211, 536, 170, 459, 718]
+  scores: [0.598, 0.4903, 0.4605, 0.4309, 0.4123, 0.4104, 0.3919, 0.3916, 0.3875, 0.3855]

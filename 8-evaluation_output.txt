@@ -1,0 +1,21 @@
+chunks indexed: 173, vocabulary: 1973, chunk size: 100, overlap: 20, min score: 0.15, min shared terms: 2
+
+| Case | Type | Question | Top sources (score) | Answer | Citations | Evidence check |
+|---|---|---|---|---|---|---|
+| q1 | direct factual | What are the two write-ahead logging rules that make the log sufficient for recovery? | lab08.md (0.266), lab08.md (0.238), lab04.md (0.120) | In aries.py the LSN is the record's position in the log, starting at 1. Two rules make the log sufficient: 1. Log before data (undo rule). [2] Students trace a small ARIES implementation with write-ahead logging (WAL)... | lab08.md, lab08.md | supported |
+| q2 | paraphrased | How does the buffer manager decide it is safe to write a dirty page to disk? | lab02.md (0.256), lab08.md (0.255), lab08.md (0.231) | MiniARIES.crash() keeps exactly what a real disk would keep: Survives: Lost. [2] | lab08.md | supported |
+| q3 | two passages | How do Lab 2's buffer pool replacement policies and Lab 8's recovery rules both decide when a dirty page is written to disk? | lab02.md (0.278), lab08.md (0.222), lab08.md (0.213) | Lab 8 asks what "committed" means when power fails: a committed change must survive, and an uncommitted change must disappear, even if the buffer pool held some pages and the disk held others. The concurrency control ... | lab08.md | partially supported |
+| q4 | unrelated | What is the boiling point of water at high altitude? | lab04.md (0.272), lab08.md (0.138), lab04.md (0.131) | The course notes do not cover this question. | - | abstained (correct) |
+| q5 | misleading premise | Why does the course recommend turning off the write-ahead log before a checkpoint to make recovery faster? | lab08.md (0.231), lab08.md (0.217), lab08.md (0.207) | Then run a checkpoint experiment and write a disaster recovery plan for the system described in the assignment. [3] Students trace a small ARIES implementation with write-ahead logging (WAL), audit logging, fuzzy chec... | lab08.md, lab08.md | answered despite unsupported premise |
+
+k comparison for q3 (exact search, chunks 100/20):
+| k | Top sources | Citations | Evidence check |
+|---|---|---|---|
+| 2 | lab02.md, lab08.md | lab02.md, lab08.md | supported |
+| 5 | lab02.md, lab08.md, lab08.md | lab08.md | partially supported |
+
+chunk-size comparison for q3 (exact search, k=5):
+| Chunk size / overlap | Chunks | Top sources | Citations | Evidence check |
+|---|---|---|---|---|
+| 100 / 20 | 173 | lab02.md, lab08.md, lab08.md | lab08.md | partially supported |
+| 200 / 40 | 108 | lab02.md, lab08.md, lab08.md | lab08.md | partially supported |

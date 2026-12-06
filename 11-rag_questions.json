@@ -1,0 +1,44 @@
+[
+  {
+    "id": "q1",
+    "type": "direct factual",
+    "question": "What are the two write-ahead logging rules that make the log sufficient for recovery?",
+    "expected_sources": [
+      "lab08.md"
+    ],
+    "expect_abstain": false
+  },
+  {
+    "id": "q2",
+    "type": "paraphrased",
+    "question": "How does the buffer manager decide it is safe to write a dirty page to disk?",
+    "expected_sources": [
+      "lab08.md"
+    ],
+    "expect_abstain": false
+  },
+  {
+    "id": "q3",
+    "type": "two passages",
+    "question": "How do Lab 2's buffer pool replacement policies and Lab 8's recovery rules both decide when a dirty page is written to disk?",
+    "expected_sources": [
+      "lab02.md",
+      "lab08.md"
+    ],
+    "expect_abstain": false
+  },
+  {
+    "id": "q4",
+    "type": "unrelated",
+    "question": "What is the boiling point of water at high altitude?",
+    "expected_sources": [],
+    "expect_abstain": true
+  },
+  {
+    "id": "q5",
+    "type": "misleading premise",
+    "question": "Why does the course recommend turning off the write-ahead log before a checkpoint to make recovery faster?",
+    "expected_sources": [],
+    "expect_abstain": true
+  }
+]
